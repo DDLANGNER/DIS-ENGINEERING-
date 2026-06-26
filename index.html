@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIS Engineering — Water · Solar · Engineering · Otjiwarongo</title>
+  <meta name="description" content="DIS Engineering — Namibia's trusted engineering company since 1983. Solar systems, borehole pumps, water treatment and motor rewinding in Otjiwarongo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ================================================================
+       THEME VARIABLES — dark default / light via [data-theme="light"]
+    ================================================================ */
+    :root {
+      --bg:        #080808;
+      --bg-1:      #111111;
+      --bg-2:      #191919;
+      --bg-3:      #222222;
+      --fg:        #F5F5F5;
+      --fg-2:      rgba(245,245,245,0.48);
+      --fg-3:      rgba(245,245,245,0.18);
+      --accent:    #C9A96E;
+      --accent-d:  rgba(201,169,110,0.12);
+      --border:    rgba(245,245,245,0.07);
+      --border-2:  rgba(245,245,245,0.13);
+      --topo-line: rgba(201,169,110,0.07);
+    }
+    [data-theme="light"] {
+      --bg:        #F4F1EC;
+      --bg-1:      #EDE8E0;
+      --bg-2:      #E4DDD3;
+      --bg-3:      #FDFCFA;
+      --fg:        #0A0A0A;
+      --fg-2:      rgba(10,10,10,0.48);
+      --fg-3:      rgba(10,10,10,0.2);
+      --accent:    #7A5A10;
+      --accent-d:  rgba(122,90,16,0.08);
+      --border:    rgba(10,10,10,0.07);
+      --border-2:  rgba(10,10,10,0.14);
+      --topo-line: rgba(122,90,16,0.09);
+    }
+
+    /* ================================================================
+       RESET & BASE
+    ================================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+      font-size: 16px;
+      transition: background .3s, color .3s;
+    }
+    a { text-decoration: none; color: inherit; }
+    p { line-height: 1.75; color: var(--fg-2); font-size: .95rem; }
+    h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; line-height: 1.1; color: var(--fg); }
+    h1 { font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 900; letter-spacing: -.02em; }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 700; letter-spacing: -.01em; }
+    h3 { font-size: 1.1rem; font-weight: 700; }
+    button, input, select, textarea { font-family: 'Inter', sans-serif; }
+
+    /* ================================================================
+       TOPOGRAPHIC SVG BACKGROUNDS
+    ================================================================ */
+    .topo-bg {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+    }
+    .topo-bg svg { width: 100%; height: 100%; }
+
+    /* ================================================================
+       UTILITIES
+    ================================================================ */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+    .section    { padding: 100px 0; position: relative; }
+    .rel        { position: relative; z-index: 1; }
+    .label      { font-family: 'Montserrat', sans-serif; font-size: .68rem; font-weight: 700;
+                  letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; display: block; }
+    .divider    { width: 40px; height: 1px; background: var(--accent); margin: 20px 0; }
+    .hidden     { display: none !important; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px; border: 1px solid var(--border-2);
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .82rem;
+      letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+      background: transparent; color: var(--fg); transition: all .2s;
+    }
+    .btn:hover  { border-color: var(--accent); color: var(--accent); }
+    .btn-solid  { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .btn-solid:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    .btn-accent { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+    .btn-accent:hover { opacity: .85; }
+
+    /* ================================================================
+       NAVBAR
+    ================================================================ */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: 64px; border-bottom: 1px solid var(--border);
+      background: var(--bg); backdrop-filter: blur(20px);
+      transition: border-color .3s, background .3s;
+    }
+    .navbar.scrolled { border-color: var(--border-2); }
+    .nav-inner  { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav-logo   { display: flex; flex-direction: column; }
+    .nav-logo-main { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: .95rem;
+                     letter-spacing: .12em; text-transform: uppercase; color: var(--fg); }
+    .nav-logo-sub  { font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); margin-top: 1px; }
+    .nav-right  { display: flex; align-items: center; gap: 6px; }
+    .nav-link   { padding: 6px 12px; font-size: .78rem; letter-spacing: .04em; color: var(--fg-2);
+                  text-transform: uppercase; font-weight: 500; transition: color .2s; }
+    .nav-link:hover { color: var(--fg); }
+    .nav-cta    { padding: 8px 18px; background: var(--accent); color: var(--bg); font-family: 'Montserrat', sans-serif;
+                  font-weight: 700; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; transition: opacity .2s; }
+    .nav-cta:hover { opacity: .82; }
+    .theme-btn  { padding: 7px 10px; border: 1px solid var(--border-2); color: var(--fg-2);
+                  cursor: pointer; background: transparent; transition: all .2s; font-size: .85rem; }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+    .nav-toggle span { display: block; width: 22px; height: 1.5px; background: var(--fg); transition: all .3s; }
+    .nav-links-mobile { display: none; position: absolute; top: 64px; left: 0; right: 0;
+                        background: var(--bg); border-bottom: 1px solid var(--border-2);
+                        padding: 16px 32px 24px; flex-direction: column; gap: 4px; }
+    .nav-links-mobile.open { display: flex; }
+    .nav-links-mobile .nav-link { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: .85rem; }
+    .nav-links-mobile .nav-cta  { margin-top: 10px; text-align: center; }
+
+    @media (max-width: 840px) {
+      .nav-right .nav-link { display: none; }
+      .nav-right .nav-cta  { display: none; }
+      .nav-toggle { display: flex; }
+      .theme-btn  { display: flex; }
+    }
+
+    /* ================================================================
+       HERO
+    ================================================================ */
+    .hero {
+      min-height: 100vh; display: flex; align-items: flex-end; padding-top: 64px;
+      background: var(--bg); position: relative; overflow: hidden;
+    }
+    .hero-inner { padding: 80px 0 100px; position: relative; z-index: 1; }
+    .hero-super { font-family: 'Montserrat', sans-serif; font-size: .7rem; font-weight: 600;
+                  letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; }
+    .hero-h1    { margin-bottom: 12px; }
+    .hero-h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub   { font-family: 'Montserrat', sans-serif; font-size: .72rem; font-weight: 600;
+                  letter-spacing: .2em; text-transform: uppercase; color: var(--fg-2); margin-bottom: 48px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 100px; }
+    .hero-bar   { border-top: 1px solid var(--border-2); padding-top: 40px;
+                  display: grid; grid-template-columns: repeat(4, 1fr); }
+    .hero-stat  { padding: 0 32px 0 0; border-right: 1px solid var(--border); }
+    .hero-stat:last-child { border-right: none; padding-left: 32px; padding-right: 0; }
+    .hero-stat:first-child { padding-left: 0; }
+    .hstat-n    { font-family: 'Montserrat', sans-serif; font-size: 2.8rem; font-weight: 900; color: var(--fg); line-height: 1; }
+    .hstat-l    { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); margin-top: 8px; }
+
+    @media (max-width: 768px) {
+      .hero-bar { grid-template-columns: 1fr 1fr; gap: 0; }
+      .hero-stat { padding: 20px 16px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+      .hero-stat:nth-child(2n) { border-right: none; }
+      .hero-stat:nth-child(n+3) { border-bottom: none; }
+      .hero-stat:first-child { padding-left: 16px; }
+      .hero-stat:last-child { padding-left: 16px; padding-right: 16px; }
+      .hero-actions { justify-content: flex-start; }
+    }
+
+    /* ================================================================
+       ABOUT
+    ================================================================ */
+    .about { background: var(--bg-1); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .about-text p { margin-bottom: 18px; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-highlights { margin-top: 36px; display: flex; flex-direction: column; gap: 10px; }
+    .chk { display: flex; align-items: center; gap: 12px; font-size: .85rem; color: var(--fg-2); }
+    .chk::before { content: ''; width: 20px; height: 1px; background: var(--accent); flex-shrink: 0; }
+
+    /* PHOTO PLACEHOLDERS */
+    .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .photo-ph   { position: relative; background: var(--bg-2); border: 1px solid var(--border); overflow: hidden; }
+    .photo-ph-inner {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px; color: var(--fg-3);
+      transition: color .2s;
+    }
+    .photo-ph:hover .photo-ph-inner { color: var(--fg-2); }
+    .photo-ph-inner svg { width: 28px; height: 28px; }
+    .photo-ph-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+    .photo-ph-hint  { font-size: .62rem; color: var(--fg-3); text-align: center; max-width: 120px; line-height: 1.5; }
+
+    /* TIMELINE */
+    .timeline { margin-top: 40px; border-top: 1px solid var(--border); }
+    .tl-item  { display: flex; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+    .tl-year  { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: .85rem;
+                color: var(--accent); min-width: 48px; letter-spacing: .05em; line-height: 1.7; }
+    .tl-text  { font-size: .85rem; }
+
+    @media (max-width: 840px) {
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    /* ================================================================
+       SERVICES
+    ================================================================ */
+    .services { background: var(--bg); }
+    .svc-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
+    .svc-tab  { padding: 12px 24px; font-family: 'Montserrat', sans-serif; font-size: .72rem;
+                font-weight: 700; letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
+                color: var(--fg-2); background: transparent; border: none;
+                border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all .2s; }
+    .svc-tab:hover { color: var(--fg); }
+    .svc-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* SpaceX-style cards */
+    .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .svc-card {
+      position: relative; min-height: 460px; overflow: hidden;
+      background: #0d1a24; cursor: default;
+    }
+    .svc-card-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      transition: transform .65s cubic-bezier(.4,0,.2,1);
+      will-change: transform;
+    }
+    .svc-card-bg.no-img {
+      background: linear-gradient(145deg, #0d1a24 0%, #162233 55%, #0a141e 100%);
+    }
+    .svc-card:hover .svc-card-bg { transform: scale(1.04); }
+    .svc-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top,
+        rgba(0,0,0,.92) 0%,
+        rgba(0,0,0,.55) 38%,
+        rgba(0,0,0,.12) 65%,
+        transparent 100%);
+    }
+    .svc-card-content {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 32px 36px 36px;
+    }
+    .svc-cat  { font-size: .6rem; letter-spacing: .18em; text-transform: uppercase;
+                font-weight: 700; color: var(--accent); margin-bottom: 10px; display: block; }
+    .svc-title { color: #fff; font-size: 1.15rem; font-weight: 700;
+                 margin-bottom: 10px; line-height: 1.3; }
+    .svc-desc  { font-size: .78rem; line-height: 1.65; color: rgba(255,255,255,.58);
+                 display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+                 overflow: hidden; margin-bottom: 0; transition: -webkit-line-clamp .3s; }
+    .svc-card:hover .svc-desc { -webkit-line-clamp: 6; }
+    .svc-cta  { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px;
+                font-family: 'Montserrat', sans-serif; font-size: .68rem; font-weight: 700;
+                letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.85);
+                cursor: pointer; background: none; border: none; padding: 0;
+                transition: color .2s; }
+    .svc-cta:hover { color: #fff; }
+    .svc-cta svg { transition: transform .2s; }
+    .svc-cta:hover svg { transform: translateX(4px); }
+    /* Upload button — top-right, visible on card hover */
+    .svc-upload-btn {
+      position: absolute; top: 14px; right: 14px;
+      width: 30px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.18);
+      border-radius: 2px; cursor: pointer; color: rgba(255,255,255,.55);
+      transition: background .2s, color .2s, opacity .2s;
+      opacity: 0;
+    }
+    .svc-card:hover .svc-upload-btn { opacity: 1; }
+    .svc-upload-btn:hover { background: rgba(0,0,0,.82); color: #fff; }
+    @media (max-width: 720px) {
+      .svc-grid { grid-template-columns: 1fr; }
+      .svc-card { min-height: 380px; }
+    }
+
+    /* ================================================================
+       QUOTE
+    ================================================================ */
+    .quote { background: var(--bg-1); }
+    .quote-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 80px; align-items: start; }
+    .qinfo h2   { margin-bottom: 16px; }
+    .qinfo > p  { margin-bottom: 36px; }
+    .qsteps     { border-top: 1px solid var(--border); }
+    .qstep      { display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+    .qstep-n    { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: .78rem;
+                  color: var(--accent); min-width: 20px; padding-top: 1px; }
+    .qstep-t    { font-size: .85rem; }
+
+    /* FORM */
+    .qform { border: 1px solid var(--border-2); padding: 36px; background: var(--bg); }
+    .fg    { margin-bottom: 22px; }
+    .flabel { display: block; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+              font-weight: 700; font-family: 'Montserrat', sans-serif; color: var(--fg-2); margin-bottom: 8px; }
+    .finput { width: 100%; padding: 11px 14px; background: var(--bg-1); border: 1px solid var(--border-2);
+              color: var(--fg); font-size: .9rem; outline: none; transition: border-color .2s; }
+    .finput::placeholder { color: var(--fg-3); }
+    .finput:focus { border-color: var(--accent); }
+    textarea.finput { resize: vertical; min-height: 80px; }
+
+    /* POWER SLIDER */
+    .power-display { margin-bottom: 14px; }
+    .power-main  { font-family: 'Montserrat', sans-serif; font-size: 3rem; font-weight: 900; color: var(--accent); line-height: 1; display: flex; align-items: baseline; gap: 8px; }
+    .power-unit  { font-size: 1rem; font-weight: 400; color: var(--fg-2); }
+    .power-sub   { font-size: .75rem; color: var(--fg-2); margin-top: 6px; letter-spacing: .04em; }
+    input[type=range] {
+      width: 100%; -webkit-appearance: none; height: 2px;
+      background: var(--border-2); outline: none; cursor: pointer;
+    }
+    /* Power slider — flat yellow circle */
+    #powerSlider { height: 3px; background: var(--border-2); position: relative; }
+    #powerSlider::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
+      background: #FFD600; cursor: pointer; border: none;
+      box-shadow: 0 0 0 0 rgba(255,214,0,0); transition: box-shadow .15s;
+    }
+    #powerSlider:active::-webkit-slider-thumb,
+    #powerSlider.zapping::-webkit-slider-thumb {
+      box-shadow: 0 0 0 6px rgba(255,214,0,.25), 0 0 18px 4px rgba(255,214,0,.4);
+    }
+    #powerSlider::-moz-range-thumb {
+      width: 20px; height: 20px; border-radius: 50%; border: none;
+      background: #FFD600; cursor: pointer;
+    }
+    /* Zap spark canvas sits on top of the slider */
+    .slider-wrap { position: relative; }
+    #zapCanvas {
+      position: absolute; top: 50%; left: 0; width: 100%; height: 40px;
+      transform: translateY(-50%); pointer-events: none; opacity: 0;
+      transition: opacity .1s;
+    }
+    #zapCanvas.active { opacity: 1; }
+    input[type=range]:not(#powerSlider) {
+      height: 2px;
+    }
+    input[type=range]:not(#powerSlider)::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 16px; height: 16px;
+      background: var(--accent); cursor: pointer; border: none;
+    }
+    input[type=range]:not(#powerSlider)::-moz-range-thumb {
+      width: 16px; height: 16px; background: var(--accent); cursor: pointer; border: none; border-radius: 0;
+    }
+    .slider-marks { display: flex; justify-content: space-between; margin-top: 8px; }
+    .slider-mark  { font-size: .62rem; color: var(--fg-3); letter-spacing: .04em; }
+    .pull-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+                padding: 10px; border: 1px solid var(--border-2); background: var(--accent-d);
+                color: var(--accent); font-family: 'Montserrat', sans-serif; font-size: .68rem;
+                font-weight: 700; letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
+                transition: all .2s; margin-bottom: 12px; }
+    .pull-btn:hover { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+
+    /* CHIPS */
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip  { padding: 7px 14px; border: 1px solid var(--border-2); font-size: .72rem;
+             font-weight: 600; cursor: pointer; color: var(--fg-2); transition: all .2s;
+             letter-spacing: .04em; font-family: 'Montserrat', sans-serif; background: transparent; }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.sel   { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+
+    /* SUCCESS */
+    .qsuccess { padding: 60px 36px; text-align: center; border: 1px solid var(--border-2); background: var(--bg); }
+    .qsuccess-ico { font-size: 2.5rem; margin-bottom: 20px; }
+    .qsuccess h3  { margin-bottom: 12px; }
+    .qsuccess p   { font-size: .88rem; }
+    .qsuccess-sub { color: var(--fg-3) !important; font-size: .75rem !important; margin-top: 12px !important; }
+
+    @media (max-width: 840px) {
+      .quote-grid { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    /* ================================================================
+       POWER ESTIMATOR
+    ================================================================ */
+    .estimator { background: var(--bg-2); }
+    .est-grid  { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .est-panel { padding: 36px; background: var(--bg); }
+    .est-panel h3 { margin-bottom: 24px; font-size: 1rem; letter-spacing: .02em; }
+    .unit-list { list-style: none; margin-bottom: 20px; }
+    .unit-item { display: flex; align-items: center; justify-content: space-between;
+                 padding: 12px 14px; border: 1px solid var(--border); margin-bottom: 4px;
+                 cursor: pointer; transition: border-color .2s; }
+    .unit-item:hover, .unit-item.active { border-color: var(--accent); }
+    .unit-name  { font-weight: 600; font-size: .88rem; }
+    .unit-kwh   { font-size: .72rem; color: var(--fg-2); margin-top: 2px; }
+    .unit-del   { background: none; border: none; cursor: pointer; color: var(--fg-3);
+                  font-size: .85rem; padding: 2px 6px; transition: color .2s; }
+    .unit-del:hover { color: #e55; }
+    .add-row   { display: flex; gap: 4px; }
+    .add-input { flex: 1; padding: 10px 12px; background: var(--bg-1); border: 1px solid var(--border-2);
+                 color: var(--fg); font-size: .88rem; outline: none; transition: border-color .2s; }
+    .add-input:focus { border-color: var(--accent); }
+    .add-input::placeholder { color: var(--fg-3); }
+    .add-btn   { padding: 10px 16px; background: var(--accent); color: var(--bg); border: none;
+                 cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 700;
+                 font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; transition: opacity .2s; }
+    .add-btn:hover { opacity: .82; }
+    .total-box { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .no-unit   { display: flex; flex-direction: column; align-items: center; justify-content: center;
+                 text-align: center; padding: 60px 24px; color: var(--fg-3); }
+    .no-unit svg { margin-bottom: 16px; opacity: .5; }
+    .no-unit h3 { color: var(--fg-2); font-size: .95rem; margin-bottom: 8px; }
+    .no-unit p  { font-size: .82rem; }
+
+    /* APPLIANCE EDITOR */
+    .appl-header { display: grid; grid-template-columns: 1fr 52px 52px; gap: 8px;
+                   padding: 8px 0; border-bottom: 1px solid var(--border-2); margin-bottom: 2px; }
+    .appl-col    { font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--fg-3); }
+    .appl-col.c  { text-align: center; }
+    .appl-row    { display: grid; grid-template-columns: 1fr 52px 52px; gap: 8px;
+                   align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .appl-row:last-child { border-bottom: none; }
+    .appl-name   { font-size: .8rem; color: var(--fg-2); }
+    .appl-qty, .appl-hrs { width: 100%; padding: 5px 4px; background: var(--bg-1); border: 1px solid var(--border-2);
+                            text-align: center; font-size: .82rem; color: var(--fg); outline: none; transition: border-color .2s; }
+    .appl-qty:focus, .appl-hrs:focus { border-color: var(--accent); }
+    .res-box { background: var(--bg-1); border: 1px solid var(--border-2); padding: 20px; margin-top: 20px; }
+    .res-row { display: flex; justify-content: space-between; align-items: center;
+               padding: 9px 0; border-bottom: 1px solid var(--border); }
+    .res-row:last-child { border-bottom: none; }
+    .res-lbl { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); }
+    .res-val { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--accent); font-size: .9rem; }
+    .res-tip { margin-top: 14px; padding: 12px 14px; border-left: 2px solid var(--accent);
+               font-size: .8rem; color: var(--fg-2); line-height: 1.6; background: var(--accent-d); }
+
+    @media (max-width: 840px) {
+      .est-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ================================================================
+       DASHBOARD
+    ================================================================ */
+    .dashboard { background: var(--bg-1); }
+    .dash-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0;
+                 background: var(--border); border: 1px solid var(--border); margin-bottom: 60px; }
+    .dstat     { padding: 40px 32px; background: var(--bg-1); border-right: 1px solid var(--border); transition: background .2s; }
+    .dstat:last-child { border-right: none; }
+    .dstat:hover { background: var(--bg-2); }
+    .dstat-ico { margin-bottom: 20px; display: block; color: var(--accent); opacity: .7; }
+    .dstat-num { font-family: 'Montserrat', sans-serif; font-size: 3rem; font-weight: 900; color: var(--fg); line-height: 1; }
+    .dstat-lbl { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-2); margin-top: 8px; }
+    /* ── Admin overlay page ── */
+    .admin-overlay {
+      position: fixed; inset: 0; z-index: 2000;
+      background: var(--bg); overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform .38s cubic-bezier(.4,0,.2,1);
+    }
+    .admin-overlay.open { transform: translateX(0); }
+    .admin-page { max-width: 820px; margin: 0 auto; padding: 0 32px 80px; }
+    .admin-page-header {
+      display: flex; align-items: center; gap: 24px;
+      height: 64px; border-bottom: 1px solid var(--border-2); margin-bottom: 52px;
+    }
+    .admin-back-btn {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Montserrat', sans-serif; font-size: .72rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2);
+      background: none; border: none; cursor: pointer; transition: color .2s; padding: 0;
+    }
+    .admin-back-btn:hover { color: var(--accent); }
+    .admin-back-btn svg { transition: transform .2s; }
+    .admin-back-btn:hover svg { transform: translateX(-3px); }
+    .admin-page-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--fg); }
+    .admin-login-wrap { max-width: 480px; }
+    .admin-login-wrap p { margin-bottom: 28px; }
+    .admin-panel { border: 1px solid var(--border-2); padding: 36px; background: var(--bg); margin-top: 24px; }
+    .admin-panel h3 { margin-bottom: 24px; font-size: 1rem; }
+    .admin-login-row { display: flex; gap: 8px; max-width: 400px; }
+    .admin-login-row input { flex: 1; padding: 10px 12px; background: var(--bg-1); border: 1px solid var(--border-2);
+                              color: var(--fg); font-size: .9rem; outline: none; }
+    .admin-login-row input:focus { border-color: var(--accent); }
+    .admin-login-row button { padding: 10px 20px; background: var(--fg); color: var(--bg); border: none; cursor: pointer;
+                               font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .72rem;
+                               letter-spacing: .06em; text-transform: uppercase; transition: background .2s; }
+    .admin-login-row button:hover { background: var(--accent); color: var(--bg); }
+    .admin-section { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--border); }
+    .admin-section h4 { margin-bottom: 16px; font-size: .85rem; letter-spacing: .06em; }
+    .stat-edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat-edit-row label { display: block; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase;
+                           font-weight: 700; color: var(--fg-2); margin-bottom: 5px; }
+    .stat-edit-row input { width: 100%; padding: 9px 12px; background: var(--bg-1); border: 1px solid var(--border-2);
+                           color: var(--fg); font-size: .9rem; outline: none; }
+    .stat-edit-row input:focus { border-color: var(--accent); }
+    .save-btn   { margin-top: 16px; padding: 10px 24px; background: var(--accent); color: var(--bg); border: none;
+                  cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .72rem;
+                  letter-spacing: .08em; text-transform: uppercase; }
+    .sub-card   { border-left: 2px solid var(--accent); padding: 16px 20px; background: var(--bg-1);
+                  margin-bottom: 8px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
+    .sub-head   { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .sub-name   { font-weight: 700; font-size: .9rem; }
+    .sub-date   { font-size: .68rem; color: var(--fg-3); letter-spacing: .04em; }
+    .sub-body   { font-size: .8rem; color: var(--fg-2); line-height: 1.6; }
+    .sub-power  { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--accent); margin-top: 6px; font-size: .82rem; }
+    .no-subs    { padding: 24px; font-size: .85rem; color: var(--fg-3); text-align: center; border: 1px solid var(--border); }
+    .clear-btn  { margin-top: 12px; padding: 8px 16px; background: transparent; color: #e55; border: 1px solid #e55;
+                  cursor: pointer; font-family: 'Montserrat', sans-serif; font-size: .68rem; font-weight: 700;
+                  letter-spacing: .06em; text-transform: uppercase; transition: all .2s; }
+    .clear-btn:hover { background: #e55; color: #fff; }
+
+    @media (max-width: 768px) {
+      .dash-grid { grid-template-columns: 1fr 1fr; }
+      .dstat { border-bottom: 1px solid var(--border); }
+    }
+
+    /* ================================================================
+       CONTACT
+    ================================================================ */
+    .contact { background: var(--bg); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+    .cinfo h3 { margin-bottom: 32px; }
+    .citem    { display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .citem:first-of-type { border-top: 1px solid var(--border); }
+    .citem-lbl { font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700;
+                 color: var(--accent); margin-bottom: 4px; }
+    .citem-val { font-size: .88rem; color: var(--fg); }
+    .citem-val a { color: var(--accent); }
+    .map-box   { border: 1px solid var(--border-2); overflow: hidden; height: 100%; min-height: 360px; }
+    .map-box iframe { width: 100%; height: 100%; display: block; border: none;
+                      filter: grayscale(100%) invert(0); opacity: .85; }
+    [data-theme="dark"] .map-box iframe { filter: grayscale(100%) invert(1) hue-rotate(180deg); opacity: .7; }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .map-box { min-height: 260px; }
+    }
+
+    /* ================================================================
+       FOOTER
+    ================================================================ */
+    footer { background: var(--bg-1); border-top: 1px solid var(--border); padding: 60px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .ft-brand p  { font-size: .85rem; margin-top: 16px; line-height: 1.8; }
+    .ft-col h4   { font-family: 'Montserrat', sans-serif; font-size: .68rem; font-weight: 700;
+                   letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+    .ft-links    { list-style: none; }
+    .ft-links li { margin-bottom: 10px; }
+    .ft-links a  { font-size: .83rem; color: var(--fg-2); transition: color .2s; }
+    .ft-links a:hover { color: var(--accent); }
+    .footer-bottom { border-top: 1px solid var(--border); padding-top: 28px;
+                     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: .75rem; color: var(--fg-3); }
+
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    /* ================================================================
+       ANIMATIONS
+    ================================================================ */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .fade-up.vis { opacity: 1; transform: none; }
+
+    /* ================================================================
+       TOAST
+    ================================================================ */
+    #toast {
+      position: fixed; bottom: 28px; right: 28px; background: var(--fg); color: var(--bg);
+      padding: 12px 20px; z-index: 9999; transform: translateY(80px); opacity: 0;
+      transition: all .3s cubic-bezier(.34,1.56,.64,1); font-size: .82rem; font-weight: 600;
+      pointer-events: none; max-width: 300px; border-left: 3px solid var(--accent);
+      font-family: 'Montserrat', sans-serif; letter-spacing: .04em;
+    }
+    #toast.show { transform: none; opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<!-- ================================================================
+     NAVBAR
+================================================================ -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="nav-logo">
+      <span class="nav-logo-main">DIS Engineering</span>
+      <span class="nav-logo-sub">Otjiwarongo · Namibia</span>
+    </a>
+    <div class="nav-right">
+      <a href="#about"     class="nav-link">About</a>
+      <a href="#services"  class="nav-link">Services</a>
+      <a href="#estimator" class="nav-link">Estimator</a>
+      <a href="#contact"   class="nav-link">Contact</a>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">◐</button>
+      <button class="theme-btn" onclick="openAdmin()" title="Admin" style="font-size:1.1rem;line-height:1">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </button>
+      <a href="#quote" class="nav-cta">Get a Quote</a>
+    </div>
+    <div class="nav-toggle" id="navToggle" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="nav-links-mobile" id="navMobile">
+    <a href="#about"     class="nav-link" onclick="closeNav()">About</a>
+    <a href="#services"  class="nav-link" onclick="closeNav()">Services</a>
+    <a href="#estimator" class="nav-link" onclick="closeNav()">Estimator</a>
+    <a href="#contact"   class="nav-link" onclick="closeNav()">Contact</a>
+    <button class="nav-link" onclick="closeNav();openAdmin()" style="cursor:pointer;background:none;border:none;font-family:inherit;text-align:left;display:flex;align-items:center;gap:8px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      Admin
+    </button>
+    <a href="#quote"     class="nav-cta"  onclick="closeNav()">Get a Quote</a>
+  </div>
+</nav>
+
+<!-- ================================================================
+     HERO
+================================================================ -->
+<section class="hero" id="home">
+  <!-- Topographic contour background — actual SRTM terrain of Otjiwarongo area -->
+  <div class="topo-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="var(--topo-line)" fill="none" stroke-width="1.2">
+        <!-- 1410m — NW basin low point -->
+        <path d="M0.0,223.4 C7.1,216.7 17.6,208.5 25.0,200.0 C32.3,191.6 38.9,182.1 44.3,172.7 C49.3,163.9 53.3,155.5 56.2,145.5 C59.4,134.3 61.9,120.5 62.4,109.1 C62.8,99.3 61.7,90.7 59.0,81.8 C56.2,72.5 51.2,62.4 45.7,54.5 C40.7,47.3 34.8,41.8 27.6,36.4 L0.0,20.1"/>
+        <!-- 1420m — open NW slope -->
+        <path d="M0.0,326.1 C14.1,325.5 33.6,327.2 48.4,324.0 C61.8,321.1 74.1,316.0 84.7,307.8 C96.1,299.0 105.8,286.7 114.4,272.7 C124.2,256.8 133.2,238.2 140.1,218.2 C147.8,195.8 154.7,169.9 158.3,145.5 C161.8,121.4 163.4,94.5 161.3,72.7 C159.7,55.1 155.2,39.7 147.1,27.3 L114.0,-0.0"/>
+        <!-- 1420m — closed basin loop (valley depression NW of Otjiwarongo) -->
+        <path d="M96.8,379.1 C86.3,386.2 70.3,392.9 60.5,403.7 C50.2,415.0 42.1,432.4 36.3,445.5 C31.9,455.4 30.8,463.6 29.7,472.7 C28.5,481.8 28.7,491.7 29.5,500.0 C30.2,506.9 31.6,512.3 34.3,518.2 C37.2,524.5 41.7,531.3 46.2,536.4 C50.4,541.0 54.7,544.3 60.5,547.5 C67.5,551.2 74.5,555.2 84.7,557.1 C98.7,559.6 116.1,562.3 133.1,560.6 C152.4,558.7 175.6,553.7 193.6,546.3 C210.0,539.5 225.0,528.4 236.3,518.2 C245.3,510.0 250.6,500.4 254.6,490.9 C258.3,482.2 259.5,472.3 259.4,463.6 C259.3,455.9 257.6,448.8 254.1,441.7 C250.2,433.7 244.6,425.2 237.1,418.2 C228.5,410.2 216.9,402.6 205.7,396.7 C194.4,390.8 181.7,386.4 169.4,382.9 C157.5,379.5 145.3,376.8 133.1,376.1 L96.8,379.1"/>
+        <!-- 1430m -->
+        <path d="M0.0,604.0 C10.4,607.8 23.0,614.3 36.3,617.1 C51.2,620.3 67.6,621.8 84.7,622.0 C103.9,622.2 125.1,621.0 145.2,618.3 C165.5,615.7 186.7,611.2 205.7,606.2 C223.0,601.6 238.3,596.5 254.1,589.6 C270.5,582.3 288.1,573.0 302.5,563.6 C315.4,555.3 325.7,546.8 335.9,536.4 C346.6,525.5 356.6,515.0 365.4,500.0 C376.2,481.7 387.9,455.7 394.8,436.4 C399.7,422.3 400.3,411.4 401.0,400.0 C401.5,390.2 401.4,382.4 398.6,372.7 C395.3,361.1 392.7,350.7 382.8,336.4 C367.6,314.3 339.7,285.3 323.2,263.6 C312.1,249.0 306.3,240.5 300.0,227.3 C293.4,213.3 287.6,197.9 284.4,181.8 C281.0,164.6 279.2,145.4 280.2,127.3 C281.2,109.0 284.4,88.8 290.3,72.7 C295.4,58.5 304.4,46.2 313.2,36.4 C320.6,28.0 327.5,23.3 338.8,18.1 L393.2,-0.0"/>
+        <!-- 1440m -->
+        <path d="M0.0,670.0 C37.0,668.1 80.8,668.6 121.0,663.7 C161.5,658.8 205.1,650.6 242.0,640.7 C273.7,632.3 302.2,619.9 326.7,608.8 C345.3,600.3 357.8,591.3 371.3,581.8 C383.7,573.2 393.2,565.6 404.5,554.5 C418.1,541.3 431.3,527.7 446.0,509.1 C464.9,485.3 488.9,451.9 505.4,427.3 C517.4,409.5 525.1,396.6 531.6,381.8 C537.0,369.3 540.1,356.9 541.3,345.5 C542.3,335.7 540.7,327.1 538.3,318.2 C535.8,308.9 535.8,304.2 526.6,290.9 C508.2,264.8 474.5,226.4 455.5,200.0 C444.2,184.3 440.2,177.0 435.6,164.6 C431.2,152.7 428.7,138.9 428.6,127.3 C428.6,117.3 430.8,108.6 435.2,100.0 C440.1,90.4 446.4,80.8 456.6,72.7 C469.4,62.6 486.9,52.8 504.1,45.5 C522.2,37.7 536.7,33.3 562.3,27.3 L696.3,-0.0"/>
+        <!-- 1450m -->
+        <path d="M0.0,725.4 C71.9,711.8 165.5,695.1 229.9,681.9 C266.3,674.5 278.3,671.4 302.2,663.6 C326.7,655.7 351.8,647.0 375.1,635.0 C399.0,622.8 413.4,618.8 443.9,590.9 C499.0,540.4 580.4,453.4 631.8,400.0 C650.4,380.7 647.5,382.1 653.8,372.7 C659.8,363.9 665.1,355.6 668.6,345.5 C672.4,334.4 675.2,321.2 675.5,309.1 C675.7,297.0 676.8,290.6 670.1,272.7 C657.3,239.1 628.9,187.8 617.0,154.5 C611.6,139.3 616.2,135.4 618.1,127.3 C619.8,120.2 621.8,115.3 627.7,109.1 C636.4,100.1 649.4,89.4 661.7,81.8 C674.1,74.2 676.8,72.2 701.7,63.6 L898.1,-0.0"/>
+        <!-- 1460m -->
+        <path d="M0.0,779.2 C10.5,773.5 22.9,765.0 36.3,759.4 C51.1,753.3 57.5,750.0 84.7,744.1 C138.2,732.6 222.6,719.0 278.3,707.4 C315.4,699.6 337.0,694.0 363.0,685.9 C385.4,678.9 404.0,671.7 423.5,662.1 C443.4,652.2 457.1,647.3 481.4,627.3 C521.6,594.1 572.9,540.8 617.1,502.5 C656.9,468.1 701.5,436.4 733.4,409.1 C752.0,393.2 758.9,384.5 768.6,372.7 C776.3,363.3 780.9,355.6 785.6,345.5 C790.7,334.4 794.9,328.4 798.1,309.1 C803.8,273.9 806.5,216.6 812.2,181.8 C815.0,165.1 819.1,162.6 823.6,154.5 C827.6,147.4 829.5,143.2 837.8,136.4 C851.5,125.0 865.2,113.2 889.6,100.0 C927.0,79.8 986.9,55.1 1023.2,36.4 C1039.8,27.8 1041.1,24.6 1048.3,18.2 L1064.1,-0.0"/>
+        <!-- 1470m -->
+        <path d="M0.0,838.1 C10.6,828.1 22.4,813.3 36.3,803.9 C50.7,794.3 66.2,787.4 84.7,781.0 C106.6,773.5 119.8,769.6 157.3,762.2 C225.7,748.7 334.5,732.9 402.5,718.2 C439.4,710.2 450.5,703.5 471.9,694.0 C491.6,685.3 501.3,683.1 525.7,663.6 C569.9,628.5 626.9,568.8 677.6,530.3 C722.9,496.1 776.4,469.9 813.8,445.5 C833.7,432.5 838.3,429.5 849.5,418.2 C862.2,405.3 874.2,394.7 885.5,372.7 C902.3,340.1 917.5,287.9 933.7,254.5 C945.0,231.3 953.0,218.5 968.1,202.8 C985.0,185.1 1002.6,170.3 1029.8,154.5 C1066.9,133.0 1124.4,109.8 1161.1,90.9 C1183.2,79.5 1193.7,73.6 1206.1,63.6 C1216.2,55.5 1223.7,45.2 1228.4,36.4 C1231.7,30.0 1230.9,24.1 1229.9,18.2 L1221.9,-0.0"/>
+        <!-- 1480m -->
+        <path d="M7.1,900.0 C12.0,890.8 17.3,877.7 24.2,868.0 C31.0,858.4 38.8,849.8 48.4,842.1 C59.0,833.6 72.3,825.6 84.7,819.3 C96.5,813.3 103.9,809.7 121.0,805.2 C148.3,798.0 174.8,790.9 217.8,784.4 C283.7,774.5 382.8,766.7 447.7,756.0 C487.7,749.4 506.9,742.7 532.4,732.2 C555.3,722.9 570.2,714.9 592.9,696.7 C625.4,670.8 666.5,626.7 697.9,600.0 C718.9,582.1 731.6,573.7 750.3,562.8 C769.3,551.8 785.4,544.0 810.8,534.2 C845.9,520.7 898.2,505.5 931.8,492.9 C950.6,485.9 958.0,481.2 968.1,475.3 C974.9,471.4 978.3,468.4 982.5,463.6 C987.1,458.5 991.2,459.0 994.6,445.5 C1002.6,413.6 1008.7,360.0 1016.8,327.3 C1021.5,308.5 1026.3,302.7 1033.1,290.9 C1040.4,278.4 1049.8,265.5 1059.3,254.5 C1068.4,244.1 1077.2,235.8 1089.1,226.8 C1103.2,216.0 1111.3,207.9 1137.5,195.0 C1184.6,171.8 1260.8,141.4 1309.0,118.2 C1339.2,103.7 1355.3,94.2 1372.8,81.8 C1385.4,72.9 1392.9,63.4 1399.3,54.5 C1403.9,48.2 1405.5,42.5 1406.0,36.4 C1406.5,30.4 1405.4,23.8 1402.4,18.2 L1386.4,-0.0"/>
+        <!-- 1490m -->
+        <path d="M46.9,900.0 C53.7,892.2 62.0,880.6 70.6,872.7 C78.7,865.3 86.6,859.7 96.8,854.1 C108.7,847.6 121.8,841.3 136.8,836.4 C154.1,830.6 169.3,825.5 193.6,821.8 C228.6,816.5 265.4,811.5 314.6,809.3 C382.3,806.2 480.8,809.4 544.5,806.0 C577.6,804.3 586.5,801.2 605.0,794.2 C622.8,787.4 636.3,780.4 653.4,764.8 C677.5,742.9 705.8,705.3 728.4,681.8 C744.2,665.5 754.3,656.2 768.4,645.5 C782.3,635.0 796.2,626.0 812.5,618.2 C830.4,609.5 848.2,601.9 871.3,596.0 C900.1,588.7 925.0,583.1 968.1,578.8 C1033.9,572.1 1134.5,568.4 1198.0,562.9 C1227.9,560.3 1232.9,558.2 1248.2,554.5 C1261.2,551.5 1272.9,547.9 1282.7,542.9 C1290.8,538.8 1298.6,533.3 1302.1,527.3 C1305.1,522.1 1305.9,515.2 1302.2,509.1 C1296.7,500.1 1289.4,491.9 1274.6,481.8 C1250.6,465.4 1210.7,445.9 1185.9,429.5 C1169.3,418.6 1160.1,411.3 1150.5,400.0 C1141.4,389.3 1134.4,374.6 1129.9,363.6 C1127.0,356.4 1127.5,352.2 1128.3,345.5 C1129.2,337.1 1129.4,328.2 1134.8,318.2 C1142.5,304.0 1154.2,286.1 1167.5,272.7 C1181.4,258.8 1198.1,247.4 1216.3,236.4 C1236.5,224.1 1253.1,216.1 1282.7,202.9 L1440.0,136.6"/>
+        <!-- 1500m — main sweep + closed highland loops -->
+        <path d="M99.4,900.0 C109.1,893.7 120.3,884.2 133.1,878.0 C147.6,871.1 164.2,865.1 181.5,860.7 C200.5,855.9 221.8,852.6 242.0,850.4 C262.1,848.2 281.3,847.3 302.5,847.4 C325.7,847.5 351.0,848.5 375.1,850.9 C399.4,853.3 424.7,857.2 447.7,861.8 C469.0,866.1 488.6,871.3 508.2,877.8 L564.4,900.0"/>
+        <path d="M761.0,900.0 C759.9,884.0 754.7,864.9 757.4,845.5 C760.6,822.5 768.9,794.7 778.9,772.7 C788.1,752.3 802.7,733.4 815.0,718.2 C824.7,706.2 834.8,698.8 845.1,690.9 C854.4,683.7 861.5,678.6 873.8,672.7 C890.4,664.7 910.9,655.5 931.8,649.2 C954.5,642.3 966.2,637.9 1004.4,633.0 C1075.1,624.0 1186.3,616.0 1258.5,607.4 C1303.3,602.1 1327.1,597.9 1355.3,591.3 C1376.2,586.3 1391.7,579.7 1406.0,572.7 C1416.7,567.5 1424.0,560.8 1430.4,554.5 L1440.0,539.4"/>
+        <path d="M1440.0,508.1 C1436.6,502.3 1433.5,493.9 1427.9,487.0 C1421.4,478.9 1419.9,474.5 1403.7,463.3 C1369.6,439.5 1311.0,405.5 1277.1,381.8 C1263.5,372.3 1264.8,370.9 1261.2,363.6 C1257.3,355.8 1253.0,345.9 1254.4,336.4 C1256.1,325.2 1262.7,312.0 1270.6,301.7 C1279.0,290.7 1290.3,281.7 1303.3,272.7 C1318.5,262.3 1335.0,253.1 1355.3,243.5 L1440.0,207.9"/>
+        <!-- 1510m — SE highlands -->
+        <path d="M868.2,900.0 C865.0,892.3 859.4,882.0 856.8,872.7 C854.3,863.8 852.1,856.7 853.1,845.5 C854.5,829.4 857.1,807.7 864.2,790.9 C871.2,774.1 884.9,757.3 895.5,744.5 C903.4,734.9 910.3,730.3 919.7,723.7 C930.4,716.2 942.0,708.8 956.0,702.4 C972.5,694.8 991.6,687.6 1011.0,681.8 C1031.9,675.7 1039.2,672.0 1077.0,666.7 C1153.9,655.9 1277.5,644.3 1355.3,633.6 L1440.0,616.6"/>
+        <!-- 1520m -->
+        <path d="M944.3,900.0 C941.6,895.0 936.9,888.8 934.4,881.8 C931.4,873.7 927.7,865.2 927.8,854.5 C927.9,840.9 928.8,823.5 935.2,809.1 C942.2,793.2 954.4,776.5 967.7,763.6 C981.5,750.5 998.7,740.1 1016.5,731.1 C1035.1,721.6 1054.5,714.6 1077.0,708.1 C1102.9,700.7 1118.4,695.4 1161.7,689.6 L1440.0,659.8"/>
+        <!-- 1530m -->
+        <path d="M1012.6,900.0 C1007.9,889.5 999.2,875.2 996.4,863.6 C994.1,854.0 996.0,844.6 997.3,836.4 C998.4,829.4 999.0,825.3 1003.6,818.2 C1010.7,807.1 1020.6,792.3 1032.4,781.8 C1045.0,770.7 1060.3,761.4 1077.0,753.3 C1095.4,744.4 1115.1,737.2 1137.5,731.0 C1163.5,723.9 1191.8,717.9 1222.2,713.3 C1256.4,708.1 1294.7,704.2 1331.1,701.6 L1440.0,697.8"/>
+        <!-- 1540m -->
+        <path d="M1080.0,900.0 C1075.7,892.3 1067.0,882.9 1064.8,872.7 C1062.6,861.7 1062.2,847.8 1066.8,836.4 C1071.9,823.6 1082.5,810.2 1094.1,800.0 C1106.5,789.0 1122.3,780.3 1138.8,772.7 C1156.9,764.5 1175.9,758.1 1198.0,752.6 C1223.9,746.3 1254.4,740.9 1282.7,737.4 C1310.8,734.0 1340.2,732.4 1367.4,731.9 L1440.0,735.0"/>
+        <!-- 1550m -->
+        <path d="M1152.3,900.0 C1147.6,892.3 1138.3,882.2 1135.8,872.7 C1133.5,864.0 1134.3,854.0 1138.0,845.5 C1142.2,835.8 1150.0,826.0 1159.3,818.2 C1170.0,809.3 1182.9,801.7 1198.0,795.4 C1215.9,788.0 1238.1,781.4 1258.5,776.9 C1278.5,772.4 1298.8,769.9 1319.0,768.3 C1339.1,766.7 1359.4,766.0 1379.5,767.1 L1440.0,775.3"/>
+        <!-- 1560m — highest terrain SE -->
+        <path d="M1242.1,900.0 C1237.6,895.0 1229.1,888.3 1225.6,881.8 C1222.5,876.2 1222.3,868.9 1222.3,863.6 C1222.3,859.8 1222.9,858.0 1225.5,854.5 C1229.7,848.9 1235.5,841.4 1242.5,836.4 C1250.5,830.7 1260.3,826.1 1270.6,822.4 C1281.8,818.3 1293.7,815.0 1306.9,812.9 C1321.9,810.5 1339.2,808.7 1355.3,808.9 C1371.4,809.2 1388.8,811.2 1403.7,814.5 L1440.0,827.7"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="container hero-inner rel">
+    <div class="hero-super">Est. 1983 &nbsp;·&nbsp; Otjiwarongo, Namibia</div>
+    <h1 class="hero-h1">Water.<br><em>Solar.</em><br>Engineering.</h1>
+    <div class="hero-sub">Borehole Pumps &nbsp;·&nbsp; Solar Systems &nbsp;·&nbsp; Water Treatment &nbsp;·&nbsp; Motor Rewinding</div>
+    <div class="hero-actions">
+      <a href="#quote"    class="btn btn-accent">Get a Quote</a>
+      <a href="#services" class="btn">Our Services &nbsp;→</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     DASHBOARD
+================================================================ -->
+<section class="section dashboard" id="dashboard">
+  <div class="container">
+    <span class="label">Track Record</span>
+    <h2 style="margin-bottom:48px">Installation Dashboard</h2>
+    <div class="dash-grid">
+      <div class="dstat">
+        <span class="dstat-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6 10 4 14 4 17a8 8 0 0 0 16 0c0-3-2-7-8-15z"/></svg></span>
+        <div class="dstat-num counter" id="d-pumps"   data-target="247">0</div>
+        <div class="dstat-lbl">Pumps Installed</div>
+      </div>
+      <div class="dstat">
+        <span class="dstat-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+        <div class="dstat-num counter" id="d-panels"  data-target="1840">0</div>
+        <div class="dstat-lbl">Solar Panels Installed</div>
+      </div>
+      <div class="dstat">
+        <span class="dstat-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+        <div class="dstat-num counter" id="d-systems" data-target="156">0</div>
+        <div class="dstat-lbl">Solar Systems Installed</div>
+      </div>
+      <div class="dstat">
+        <span class="dstat-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+        <div class="dstat-num counter" id="d-rewinds" data-target="312">0</div>
+        <div class="dstat-lbl">Motors Rewound</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     ABOUT
+================================================================ -->
+<section class="section about" id="about">
+  <!-- Subtle topo bg — Otjiwarongo SRTM contours -->
+  <div class="topo-bg" aria-hidden="true" style="opacity:.4">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="var(--topo-line)" fill="none" stroke-width="1.2">
+        <path d="M0.0,326.1 C14.1,325.5 33.6,327.2 48.4,324.0 C61.8,321.1 74.1,316.0 84.7,307.8 C96.1,299.0 105.8,286.7 114.4,272.7 C124.2,256.8 133.2,238.2 140.1,218.2 C147.8,195.8 154.7,169.9 158.3,145.5 C161.8,121.4 163.4,94.5 161.3,72.7 C159.7,55.1 155.2,39.7 147.1,27.3 L114.0,-0.0"/>
+        <path d="M96.8,379.1 C86.3,386.2 70.3,392.9 60.5,403.7 C50.2,415.0 42.1,432.4 36.3,445.5 C31.9,455.4 30.8,463.6 29.7,472.7 C28.5,481.8 28.7,491.7 29.5,500.0 C30.2,506.9 31.6,512.3 34.3,518.2 C37.2,524.5 41.7,531.3 46.2,536.4 C50.4,541.0 54.7,544.3 60.5,547.5 C67.5,551.2 74.5,555.2 84.7,557.1 C98.7,559.6 116.1,562.3 133.1,560.6 C152.4,558.7 175.6,553.7 193.6,546.3 C210.0,539.5 225.0,528.4 236.3,518.2 C245.3,510.0 250.6,500.4 254.6,490.9 C258.3,482.2 259.5,472.3 259.4,463.6 C259.3,455.9 257.6,448.8 254.1,441.7 C250.2,433.7 244.6,425.2 237.1,418.2 C228.5,410.2 216.9,402.6 205.7,396.7 C194.4,390.8 181.7,386.4 169.4,382.9 C157.5,379.5 145.3,376.8 133.1,376.1 L96.8,379.1"/>
+        <path d="M0.0,604.0 C10.4,607.8 23.0,614.3 36.3,617.1 C51.2,620.3 67.6,621.8 84.7,622.0 C103.9,622.2 125.1,621.0 145.2,618.3 C165.5,615.7 186.7,611.2 205.7,606.2 C223.0,601.6 238.3,596.5 254.1,589.6 C270.5,582.3 288.1,573.0 302.5,563.6 C315.4,555.3 325.7,546.8 335.9,536.4 C346.6,525.5 356.6,515.0 365.4,500.0 C376.2,481.7 387.9,455.7 394.8,436.4 C399.7,422.3 400.3,411.4 401.0,400.0 C401.5,390.2 401.4,382.4 398.6,372.7 C395.3,361.1 392.7,350.7 382.8,336.4 C367.6,314.3 339.7,285.3 323.2,263.6 C312.1,249.0 306.3,240.5 300.0,227.3 C293.4,213.3 287.6,197.9 284.4,181.8 C281.0,164.6 279.2,145.4 280.2,127.3 C281.2,109.0 284.4,88.8 290.3,72.7 C295.4,58.5 304.4,46.2 313.2,36.4 C320.6,28.0 327.5,23.3 338.8,18.1 L393.2,-0.0"/>
+        <path d="M0.0,670.0 C37.0,668.1 80.8,668.6 121.0,663.7 C161.5,658.8 205.1,650.6 242.0,640.7 C273.7,632.3 302.2,619.9 326.7,608.8 C345.3,600.3 357.8,591.3 371.3,581.8 C383.7,573.2 393.2,565.6 404.5,554.5 C418.1,541.3 431.3,527.7 446.0,509.1 C464.9,485.3 488.9,451.9 505.4,427.3 C517.4,409.5 525.1,396.6 531.6,381.8 C537.0,369.3 540.1,356.9 541.3,345.5 C542.3,335.7 540.7,327.1 538.3,318.2 C535.8,308.9 535.8,304.2 526.6,290.9 C508.2,264.8 474.5,226.4 455.5,200.0 C444.2,184.3 440.2,177.0 435.6,164.6 C431.2,152.7 428.7,138.9 428.6,127.3 C428.6,117.3 430.8,108.6 435.2,100.0 C440.1,90.4 446.4,80.8 456.6,72.7 C469.4,62.6 486.9,52.8 504.1,45.5 C522.2,37.7 536.7,33.3 562.3,27.3 L696.3,-0.0"/>
+        <path d="M0.0,725.4 C71.9,711.8 165.5,695.1 229.9,681.9 C266.3,674.5 278.3,671.4 302.2,663.6 C326.7,655.7 351.8,647.0 375.1,635.0 C399.0,622.8 413.4,618.8 443.9,590.9 C499.0,540.4 580.4,453.4 631.8,400.0 C650.4,380.7 647.5,382.1 653.8,372.7 C659.8,363.9 665.1,355.6 668.6,345.5 C672.4,334.4 675.2,321.2 675.5,309.1 C675.7,297.0 676.8,290.6 670.1,272.7 C657.3,239.1 628.9,187.8 617.0,154.5 C611.6,139.3 616.2,135.4 618.1,127.3 C619.8,120.2 621.8,115.3 627.7,109.1 C636.4,100.1 649.4,89.4 661.7,81.8 C674.1,74.2 676.8,72.2 701.7,63.6 L898.1,-0.0"/>
+        <path d="M0.0,779.2 C10.5,773.5 22.9,765.0 36.3,759.4 C51.1,753.3 57.5,750.0 84.7,744.1 C138.2,732.6 222.6,719.0 278.3,707.4 C315.4,699.6 337.0,694.0 363.0,685.9 C385.4,678.9 404.0,671.7 423.5,662.1 C443.4,652.2 457.1,647.3 481.4,627.3 C521.6,594.1 572.9,540.8 617.1,502.5 C656.9,468.1 701.5,436.4 733.4,409.1 C752.0,393.2 758.9,384.5 768.6,372.7 C776.3,363.3 780.9,355.6 785.6,345.5 C790.7,334.4 794.9,328.4 798.1,309.1 C803.8,273.9 806.5,216.6 812.2,181.8 C815.0,165.1 819.1,162.6 823.6,154.5 C827.6,147.4 829.5,143.2 837.8,136.4 C851.5,125.0 865.2,113.2 889.6,100.0 C927.0,79.8 986.9,55.1 1023.2,36.4 C1039.8,27.8 1041.1,24.6 1048.3,18.2 L1064.1,-0.0"/>
+      </g>
+    </svg>
+  </div>
+  <div class="container rel">
+    <span class="label">About DIS Engineering</span>
+    <div class="about-grid fade-up">
+      <!-- Left: text -->
+      <div>
+        <h2>Four decades of engineering excellence in Namibia.</h2>
+        <div class="divider"></div>
+        <p>DIS Engineering was founded in 1983 by Mr Klaus Bajorat in Otjiwarongo. Over four decades the company built a reputation as one of the most trusted engineering service providers in the Otjozondjupa region.</p>
+        <p>In 2008, management was handed over to his son, Mr Gero Bajorat, who continues to grow the business with the same commitment to quality and client care. We serve farms, lodges, commercial properties and residential clients across Namibia.</p>
+        <p>Every project starts with a free on-site visit. Every installation is backed by our full technical expertise. That's been our promise since 1983.</p>
+        <div class="about-highlights">
+          <div class="chk">Founded in Otjiwarongo, 1983</div>
+          <div class="chk">Second-generation family business</div>
+          <div class="chk">Full suite of engineering services</div>
+          <div class="chk">Free on-site consultations, always</div>
+          <div class="chk">Namibia-wide reach</div>
+        </div>
+        <div class="timeline" style="margin-top:40px">
+          <div class="tl-item">
+            <span class="tl-year">1983</span>
+            <span class="tl-text">Founded by Mr Klaus Bajorat. Initial focus on electrical pump services and general engineering.</span>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1990s</span>
+            <span class="tl-text">Expanded into motor rewinding and borehole pump solutions for Namibian farms.</span>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">2000s</span>
+            <span class="tl-text">Introduced solar energy — pumps, geysers, and island systems for off-grid properties.</span>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">2008</span>
+            <span class="tl-text">Mr Gero Bajorat takes over, modernising operations and expanding solar capabilities.</span>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">Today</span>
+            <span class="tl-text">400+ clients. Full water, solar and maintenance engineering across the Otjozondjupa region.</span>
+          </div>
+        </div>
+      </div>
+      <!-- Right: photo placeholders -->
+      <div>
+        <div class="photo-grid">
+          <!-- Tall left photo -->
+          <div class="photo-ph" style="grid-row: span 2">
+            <div style="padding-top: 140%;"></div>
+            <div class="photo-ph-inner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              <span class="photo-ph-label">Add Photo</span>
+              <span class="photo-ph-hint">Team or company portrait</span>
+            </div>
+          </div>
+          <!-- Top right -->
+          <div class="photo-ph">
+            <div style="padding-top: 66%;"></div>
+            <div class="photo-ph-inner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              <span class="photo-ph-label">Add Photo</span>
+              <span class="photo-ph-hint">Solar installation</span>
+            </div>
+          </div>
+          <!-- Bottom right -->
+          <div class="photo-ph">
+            <div style="padding-top: 66%;"></div>
+            <div class="photo-ph-inner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              <span class="photo-ph-label">Add Photo</span>
+              <span class="photo-ph-hint">Pump installation or field work</span>
+            </div>
+          </div>
+        </div>
+        <!-- Wide bottom photo -->
+        <div class="photo-ph" style="margin-top: 2px;">
+          <div style="padding-top: 40%;"></div>
+          <div class="photo-ph-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="width:22px;height:22px">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+            <span class="photo-ph-label">Add Photo</span>
+            <span class="photo-ph-hint">Landscape — farm, borehole, or Namibian scenery</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     SERVICES
+================================================================ -->
+<section class="section services" id="services">
+  <div class="container">
+    <span class="label">What We Do</span>
+    <h2 style="margin-bottom:48px">Our Services</h2>
+    <div class="svc-tabs" id="svcTabs">
+      <button class="svc-tab active" onclick="filterSvc('water',this)">Water</button>
+      <button class="svc-tab"        onclick="filterSvc('solar',this)">Solar</button>
+      <button class="svc-tab"        onclick="filterSvc('maintenance',this)">Maintenance</button>
+      <button class="svc-tab"        onclick="filterSvc('all',this)">All Services</button>
+    </div>
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- ================================================================
+     QUOTE
+================================================================ -->
+<section class="section quote" id="quote">
+  <div class="topo-bg" aria-hidden="true" style="opacity:.5">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="var(--topo-line)" fill="none" stroke-width="1.2">
+        <path d="M0.0,604.0 C10.4,607.8 23.0,614.3 36.3,617.1 C51.2,620.3 67.6,621.8 84.7,622.0 C103.9,622.2 125.1,621.0 145.2,618.3 C165.5,615.7 186.7,611.2 205.7,606.2 C223.0,601.6 238.3,596.5 254.1,589.6 C270.5,582.3 288.1,573.0 302.5,563.6 C315.4,555.3 325.7,546.8 335.9,536.4 C346.6,525.5 356.6,515.0 365.4,500.0 C376.2,481.7 387.9,455.7 394.8,436.4 C399.7,422.3 400.3,411.4 401.0,400.0 C401.5,390.2 401.4,382.4 398.6,372.7 C395.3,361.1 382.8,336.4 367.6,314.3 C339.7,285.3 323.2,263.6 312.1,249.0 C300.0,227.3 284.4,181.8 280.2,127.3 C281.2,109.0 290.3,72.7 313.2,36.4 L393.2,-0.0"/>
+        <path d="M0.0,670.0 C37.0,668.1 80.8,668.6 121.0,663.7 C161.5,658.8 205.1,650.6 242.0,640.7 C273.7,632.3 302.2,619.9 326.7,608.8 C357.8,591.3 371.3,581.8 404.5,554.5 C418.1,541.3 446.0,509.1 464.9,485.3 C505.4,427.3 525.1,396.6 541.3,345.5 C540.7,327.1 526.6,290.9 455.5,200.0 C435.6,164.6 428.6,127.3 456.6,72.7 C469.4,62.6 504.1,45.5 562.3,27.3 L696.3,-0.0"/>
+        <path d="M0.0,725.4 C71.9,711.8 165.5,695.1 229.9,681.9 C302.2,663.6 375.1,635.0 443.9,590.9 C499.0,540.4 580.4,453.4 631.8,400.0 C653.8,372.7 668.6,345.5 675.5,309.1 C670.1,272.7 617.0,154.5 618.1,127.3 C627.7,109.1 661.7,81.8 701.7,63.6 L898.1,-0.0"/>
+        <path d="M0.0,779.2 C36.3,759.4 84.7,744.1 278.3,707.4 C363.0,685.9 423.5,662.1 481.4,627.3 C521.6,594.1 617.1,502.5 733.4,409.1 C768.6,372.7 798.1,309.1 812.2,181.8 C837.8,136.4 986.9,55.1 1048.3,18.2 L1064.1,-0.0"/>
+        <path d="M0.0,838.1 C84.7,781.0 157.3,762.2 402.5,718.2 C471.9,694.0 525.7,663.6 677.6,530.3 C776.4,469.9 849.5,418.2 885.5,372.7 C933.7,254.5 1029.8,154.5 1161.1,90.9 C1206.1,63.6 1228.4,36.4 1221.9,-0.0"/>
+        <path d="M46.9,900.0 C96.8,854.1 193.6,821.8 544.5,806.0 C605.0,794.2 653.4,764.8 728.4,681.8 C768.4,645.5 812.5,618.2 968.1,578.8 C1198.0,562.9 1282.7,542.9 1302.1,527.3 C1302.2,509.1 1185.9,429.5 1129.9,363.6 C1134.8,318.2 1216.3,236.4 1282.7,202.9 L1440.0,136.6"/>
+        <path d="M761.0,900.0 C778.9,772.7 845.1,690.9 931.8,649.2 C1258.5,607.4 1406.0,572.7 1440.0,539.4"/>
+        <path d="M1440.0,508.1 C1403.7,463.3 1277.1,381.8 1261.2,363.6 C1254.4,336.4 1303.3,272.7 1355.3,243.5 L1440.0,207.9"/>
+      </g>
+    </svg>
+  </div>
+  <div class="container rel">
+    <div class="quote-grid">
+      <div class="qinfo fade-up">
+        <span class="label">Get a Quote</span>
+        <h2>Fast, hassle-free quote request.</h2>
+        <p>No lengthy forms or complicated matrices. Tell us your power need and what you're after — we'll come to you for a free on-site visit and accurate quotation.</p>
+        <div class="qsteps">
+          <div class="qstep">
+            <span class="qstep-n">01</span>
+            <span class="qstep-t">Select the service you need and slide to your estimated daily power usage — or pull it straight from the Power Estimator.</span>
+          </div>
+          <div class="qstep">
+            <span class="qstep-n">02</span>
+            <span class="qstep-t">Enter your contact details and a brief description of your situation — location, borehole depth, property type.</span>
+          </div>
+          <div class="qstep">
+            <span class="qstep-n">03</span>
+            <span class="qstep-t">We call you within 24 hours to schedule a free on-site visit. You'll receive an accurate, no-obligation quote.</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="qform" id="quoteForm">
+          <!-- Service chips -->
+          <div class="fg">
+            <div class="flabel">Service required</div>
+            <div class="chips" id="chips">
+              <span class="chip" data-val="Electrical Borehole Pump" onclick="pickChip(this)">Electrical Pump</span>
+              <span class="chip" data-val="Solar Borehole Pump"      onclick="pickChip(this)">Solar Pump</span>
+              <span class="chip" data-val="Pressure Pump"            onclick="pickChip(this)">Pressure Pump</span>
+              <span class="chip" data-val="Sewage Pump"              onclick="pickChip(this)">Sewage Pump</span>
+              <span class="chip" data-val="Water Treatment"          onclick="pickChip(this)">Water Treatment</span>
+              <span class="chip" data-val="Solar Geyser"             onclick="pickChip(this)">Solar Geyser</span>
+              <span class="chip" data-val="Solar Gridfeeding System" onclick="pickChip(this)">Gridfeeding System</span>
+              <span class="chip" data-val="Solar Island System"      onclick="pickChip(this)">Island System</span>
+              <span class="chip" data-val="Motor Rewinding"          onclick="pickChip(this)">Motor Rewinding</span>
+              <span class="chip" data-val="General Engineering"      onclick="pickChip(this)">General Engineering</span>
+            </div>
+          </div>
+          <!-- Power usage -->
+          <div class="fg">
+            <div class="flabel">Estimated daily power usage</div>
+            <button class="pull-btn" onclick="pullFromEstimator()">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Pull from Power Estimator
+            </button>
+            <div class="power-display">
+              <div class="power-main">
+                <span id="powerDisplay">—</span>
+                <span class="power-unit">kWh / day</span>
+              </div>
+              <div class="power-sub" id="powerSub">Slide to estimate your daily usage</div>
+            </div>
+            <div class="slider-wrap">
+              <input type="range" id="powerSlider" min="0" max="200" step="5" value="0"
+                oninput="updatePower(this.value); zapArc(this)"
+                onmousedown="startZap(this)" onmouseup="stopZap()" ontouchstart="startZap(this)" ontouchend="stopZap()">
+              <canvas id="zapCanvas" height="40"></canvas>
+            </div>
+            <div class="slider-marks">
+              <span class="slider-mark">0</span>
+              <span class="slider-mark">50 kWh</span>
+              <span class="slider-mark">100 kWh</span>
+              <span class="slider-mark">150 kWh</span>
+              <span class="slider-mark">200+</span>
+            </div>
+          </div>
+          <!-- Contact -->
+          <div class="fg">
+            <label class="flabel">Full Name *</label>
+            <input class="finput" id="qName" type="text" placeholder="Your name">
+          </div>
+          <div class="fg">
+            <label class="flabel">Phone Number *</label>
+            <input class="finput" id="qPhone" type="tel" placeholder="+264 81 xxx xxxx">
+          </div>
+          <div class="fg">
+            <label class="flabel">Email</label>
+            <input class="finput" id="qEmail" type="email" placeholder="your@email.com">
+          </div>
+          <div class="fg">
+            <label class="flabel">Brief Description</label>
+            <textarea class="finput" id="qDesc" placeholder="e.g. Borehole pump for 50ha farm, approx 30m depth, need solar-powered…"></textarea>
+          </div>
+          <button class="btn btn-accent" style="width:100%;justify-content:center;padding:16px" onclick="submitQuote()">
+            Submit Quote Request
+          </button>
+        </div>
+        <div class="qsuccess hidden" id="quoteSuccess">
+          <div class="qsuccess-ico">—</div>
+          <h3>Quote Request Received</h3>
+          <p>We'll contact you within 24 hours to discuss your needs and schedule a free on-site visit.</p>
+          <p class="qsuccess-sub">+264 67 303337 &nbsp;·&nbsp; disengineering@iway.na</p>
+          <br>
+          <button class="btn" style="margin-top:16px" onclick="resetQuote()">Submit Another →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     POWER ESTIMATOR
+================================================================ -->
+<section class="section estimator" id="estimator">
+  <div class="container">
+    <span class="label">Plan Your Energy</span>
+    <h2 style="margin-bottom:12px">Power Usage Estimator</h2>
+    <p style="margin-bottom:48px;max-width:560px">Add your buildings or units, configure appliances and daily hours, and get an instant kWh estimate. Pull the result straight into the quote form.</p>
+    <div class="est-grid fade-up">
+      <!-- Left: units -->
+      <div class="est-panel">
+        <h3>Units / Buildings</h3>
+        <ul class="unit-list" id="unitList"></ul>
+        <div class="add-row">
+          <input type="text" class="add-input" id="newUnitName"
+            placeholder="e.g. Main House, Workshop, Cottage…"
+            onkeydown="if(event.key==='Enter')addUnit()">
+          <button class="add-btn" onclick="addUnit()">+ Add</button>
+        </div>
+        <div class="total-box hidden" id="totalBox">
+          <div class="res-box" style="margin-top:0">
+            <div style="font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px">All Units Combined</div>
+            <div class="res-row"><span class="res-lbl">Total Daily Usage</span><span class="res-val" id="t-daily">0 kWh/day</span></div>
+            <div class="res-row"><span class="res-lbl">Monthly Usage</span>   <span class="res-val" id="t-monthly">0 kWh/month</span></div>
+            <div class="res-row"><span class="res-lbl">Solar Array Estimate</span><span class="res-val" id="t-kwp">0 kWp</span></div>
+          </div>
+          <button class="btn btn-accent" style="width:100%;justify-content:center;margin-top:12px" onclick="scrollToQuote()">
+            Request Quote from These Figures →
+          </button>
+        </div>
+      </div>
+      <!-- Right: appliances -->
+      <div class="est-panel">
+        <div class="no-unit" id="noUnit">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          <h3>Select a unit</h3>
+          <p>Add a building on the left, then click it to configure appliance usage and see your kWh estimate.</p>
+        </div>
+        <div class="hidden" id="appEditor">
+          <h3 id="appEditorTitle">Appliances</h3>
+          <div class="appl-header">
+            <span class="appl-col">Appliance</span>
+            <span class="appl-col c">Qty</span>
+            <span class="appl-col c">Hrs/day</span>
+          </div>
+          <div id="appList"></div>
+          <div id="unitResBox"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     CONTACT
+================================================================ -->
+<section class="section contact" id="contact">
+  <div class="container">
+    <span class="label">Get in Touch</span>
+    <h2 style="margin-bottom:48px">Contact Us</h2>
+    <div class="contact-grid fade-up">
+      <div class="cinfo">
+        <div class="citem">
+          <div><div class="citem-lbl">Address</div><div class="citem-val">17 West Street, Otjiwarongo, Namibia</div></div>
+        </div>
+        <div class="citem">
+          <div><div class="citem-lbl">Telephone</div><div class="citem-val">+264 67 303337 &nbsp;/&nbsp; +264 67 304541</div></div>
+        </div>
+        <div class="citem">
+          <div><div class="citem-lbl">Mobile</div><div class="citem-val">+264 81 124 2610</div></div>
+        </div>
+        <div class="citem">
+          <div><div class="citem-lbl">Fax</div><div class="citem-val">+264 67 302794</div></div>
+        </div>
+        <div class="citem">
+          <div><div class="citem-lbl">Email</div><div class="citem-val"><a href="mailto:disengineering@iway.na">disengineering@iway.na</a></div></div>
+        </div>
+        <div class="citem">
+          <div><div class="citem-lbl">GPS</div><div class="citem-val">20°27'21.4"S &nbsp; 16°39'12.38"E</div></div>
+        </div>
+        <div style="margin-top:32px">
+          <a href="#quote" class="btn btn-accent">Request a Quote →</a>
+        </div>
+      </div>
+      <div class="map-box">
+        <iframe
+          src="https://maps.google.com/maps?q=Otjiwarongo+17+West+Street+Namibia&z=15&output=embed"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<!-- ================================================================
+     ADMIN OVERLAY PAGE
+================================================================ -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-page">
+    <div class="admin-page-header">
+      <button class="admin-back-btn" onclick="closeAdmin()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to site
+      </button>
+    </div>
+
+    <!-- Login -->
+    <div class="admin-login-wrap" id="adminLogin">
+      <span class="label">DIS Engineering</span>
+      <h2 style="margin-bottom:16px">Admin Access</h2>
+      <p>Enter your admin password to update installation stats and view quote submissions.</p>
+      <div class="admin-login-row">
+        <input type="password" id="adminPass" placeholder="Password" onkeydown="if(event.key==='Enter')adminLogin()">
+        <button onclick="adminLogin()">Login</button>
+      </div>
+      <p style="margin-top:10px;font-size:.72rem;color:var(--fg-3)">Default: <code>dis2024</code> — change before going live.</p>
+    </div>
+
+    <!-- Content (shown after login) -->
+    <div class="hidden" id="adminContent">
+      <div class="admin-section" style="border-top:none;padding-top:0;margin-top:0">
+        <span class="label">Dashboard</span>
+        <h2 style="margin-bottom:32px">Installation Stats</h2>
+        <div class="stat-edit-grid">
+          <div class="stat-edit-row"><label>Pumps Installed</label>   <input type="number" id="e-pumps"   placeholder="247"></div>
+          <div class="stat-edit-row"><label>Solar Panels</label>       <input type="number" id="e-panels"  placeholder="1840"></div>
+          <div class="stat-edit-row"><label>Solar Systems</label>      <input type="number" id="e-systems" placeholder="156"></div>
+          <div class="stat-edit-row"><label>Motors Rewound</label>     <input type="number" id="e-rewinds" placeholder="312"></div>
+        </div>
+        <button class="save-btn" onclick="saveStats()">Save Stats</button>
+      </div>
+      <div class="admin-section">
+        <h4 style="font-size:1.4rem;font-weight:700;margin-bottom:24px">Quote Requests</h4>
+        <div id="quoteSubs"></div>
+        <button class="clear-btn hidden" id="clearBtn" onclick="clearQuotes()">Clear All</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="ft-brand">
+        <span style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase">DIS Engineering</span>
+        <p>Serving Namibia since 1983. Expert engineering in solar energy, borehole pumps, water treatment and motor rewinding. Founded by Klaus Bajorat, led today by Gero Bajorat.</p>
+      </div>
+      <div class="ft-col">
+        <h4>Services</h4>
+        <ul class="ft-links">
+          <li><a href="#services">Electrical Borehole Pumps</a></li>
+          <li><a href="#services">Solar Borehole Pumps</a></li>
+          <li><a href="#services">Pressure &amp; Sewage Pumps</a></li>
+          <li><a href="#services">Water Treatment</a></li>
+          <li><a href="#services">Solar Geysers</a></li>
+          <li><a href="#services">Solar Island Systems</a></li>
+          <li><a href="#services">Motor Rewinding</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4>Navigation</h4>
+        <ul class="ft-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#quote">Get a Quote</a></li>
+          <li><a href="#estimator">Power Estimator</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 DIS Engineering Otjiwarongo CC. All rights reserved.</p>
+      <p>17 West Street, Otjiwarongo &nbsp;·&nbsp; +264 67 303337</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+  /* ----------------------------------------------------------------
+     SERVICES DATA
+  ---------------------------------------------------------------- */
+  const SERVICES = [
+    { cat:'water',       title:'Electrical Borehole Pumps',
+      desc:'Jet and submersible ESP pumps for efficient water extraction from boreholes. Submersible pumps push fluid to the surface and prevent cavitation. We supply, install and service the full range of electrical borehole solutions for farms, municipalities and residential properties.' },
+    { cat:'water',       title:'Solar Borehole Pumps',
+      desc:'Solar-powered submersible pumps running entirely on photovoltaic energy. Systems can lift water from over 240m depth and pump more than 60,000 litres per day. Protected against overload, reverse polarity and dry-running. No fuel costs. Ideal for remote farms.' },
+    { cat:'water',       title:'Pressure Pumps',
+      desc:'Positive displacement pumps for fluid pressurisation and transfer. From domestic pressure boosters to industrial-grade units — we assess, supply and install the right solution for your specific flow rate and pressure requirements.' },
+    { cat:'water',       title:'Sewage Pumps',
+      desc:'Open-impeller centrifugal sewage pumps built to handle wastewater and solids without clogging. Submersible units on guide rails for easy maintenance — simply raise by chain to service. Available with macerator options for smaller installations.' },
+    { cat:'water',       title:'Water Treatment',
+      desc:'Comprehensive water purification and treatment solutions for boreholes, farm water supplies and commercial applications. We assess your water quality, then design and install the appropriate filtration, purification and treatment system.' },
+    { cat:'solar',       title:'Solar Geysers',
+      desc:'Solar thermal hot water systems providing 50–90% of your hot water from free sunlight. Namibia\'s warm climate makes solar geysers an outstanding investment. Compact and pumped systems with auxiliary electric or gas backup for overcast days.' },
+    { cat:'solar',       title:'Solar Gridfeeding Systems',
+      desc:'Grid-tied solar PV that powers your property during the day and feeds surplus electricity back to NamPower, reducing your bill. No moving parts. Long, hassle-free operation and excellent return on investment.' },
+    { cat:'solar',       title:'Solar Island Systems',
+      desc:'Off-grid hybrid systems combining solar PV with a diesel generator or other sources. The inverter/charger automatically maximises solar usage and starts the generator only when needed — dramatically cutting fuel consumption. Ideal for farms without grid access.' },
+    { cat:'maintenance', title:'Motor Rewinding',
+      desc:'Professional electric motor rewinding to restore failed motors without the expense of full replacement. Our technicians document, strip and rewind the armature to exact original winding specifications, reassembling to factory standard.' },
+    { cat:'maintenance', title:'General Engineering Services',
+      desc:'Broad engineering support across all service areas — assessment, consultation, installation and maintenance. Whether you need a system diagnosed, repaired, or a new installation designed from scratch, we start with a free on-site visit.' }
+  ];
+
+  /* ----------------------------------------------------------------
+     APPLIANCES DATA
+  ---------------------------------------------------------------- */
+  const APPLIANCES = [
+    { name:'LED Light Bulb',                 watts:10   },
+    { name:'Fluorescent Fitting (36W)',       watts:40   },
+    { name:'Refrigerator / Freezer',          watts:150  },
+    { name:'Electric Kettle',                 watts:2000 },
+    { name:'Microwave Oven',                  watts:1200 },
+    { name:'Washing Machine',                 watts:500  },
+    { name:'Tumble Dryer',                    watts:2500 },
+    { name:'Television (LED, 40")',            watts:80   },
+    { name:'Desktop Computer',                watts:200  },
+    { name:'Laptop',                          watts:65   },
+    { name:'Air Conditioner (1.5 ton)',        watts:1500 },
+    { name:'Electric Geyser (150L)',           watts:3000 },
+    { name:'Borehole Pump (0.75kW)',           watts:750  },
+    { name:'Borehole Pump (1.5kW)',            watts:1500 },
+    { name:'Security System + Cameras',        watts:60   },
+    { name:'WiFi Router',                      watts:15   },
+    { name:'Pool Pump',                        watts:750  },
+    { name:'Workshop / Power Tools',           watts:2000 },
+    { name:'Electric Fence Energiser',         watts:30   },
+    { name:'Farm Equipment (misc.)',           watts:3000 },
+  ];
+
+  /* ----------------------------------------------------------------
+     STATE
+  ---------------------------------------------------------------- */
+  let units        = [];
+  let activeUnitId = null;
+  let activeChip   = null;
+
+  // Linear kWh/day scale — slider 0–200 maps directly
+
+  /* ----------------------------------------------------------------
+     INIT
+  ---------------------------------------------------------------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    loadStored();
+    renderServices('water');
+    renderUnitList();
+    updatePower(0);
+    initObserver();
+
+    // Load saved theme preference
+    const saved = localStorage.getItem('dis_theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  });
+
+  function loadStored() {
+    try {
+      const u = localStorage.getItem('dis_units');
+      if (u) units = JSON.parse(u);
+      const s = localStorage.getItem('dis_stats');
+      if (s) {
+        const st = JSON.parse(s);
+        ['pumps','panels','systems','rewinds'].forEach(k => {
+          const el = document.getElementById('d-' + k);
+          if (el && st[k]) el.dataset.target = st[k];
+        });
+        if (st.pumps)   document.getElementById('hs-pumps').textContent   = (+st.pumps).toLocaleString();
+        if (st.panels)  document.getElementById('hs-panels').textContent  = (+st.panels).toLocaleString();
+        if (st.systems) document.getElementById('hs-systems').textContent = (+st.systems).toLocaleString();
+      }
+    } catch(e) {}
+  }
+
+  function saveUnits() {
+    try { localStorage.setItem('dis_units', JSON.stringify(units)); } catch(e) {}
+  }
+
+  /* ----------------------------------------------------------------
+     THEME
+  ---------------------------------------------------------------- */
+  function toggleTheme() {
+    const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('dis_theme', t); } catch(e) {}
+  }
+
+  /* ----------------------------------------------------------------
+     NAVBAR
+  ---------------------------------------------------------------- */
+  function toggleNav() { document.getElementById('navMobile').classList.toggle('open'); }
+  function closeNav()  { document.getElementById('navMobile').classList.remove('open'); }
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeAdmin();
+  });
+
+  /* ----------------------------------------------------------------
+     SERVICES
+  ---------------------------------------------------------------- */
+  function renderServices(filter) {
+    const list = filter === 'all' ? SERVICES : SERVICES.filter(s => s.cat === filter);
+    document.getElementById('svcGrid').innerHTML = list.map(s => {
+      const slug = s.title.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      const stored = localStorage.getItem('svc_bg_' + slug);
+      const bgStyle = stored ? `background-image:url('${stored}')` : '';
+      const noImg = stored ? '' : ' no-img';
+      const catLabel = s.cat === 'water' ? 'Water Services' : s.cat === 'solar' ? 'Solar Services' : 'Maintenance';
+      return `
+        <div class="svc-card fade-up">
+          <div class="svc-card-bg${noImg}" id="svc_bg_${slug}" style="${bgStyle}"></div>
+          <div class="svc-card-overlay"></div>
+          <button class="svc-upload-btn" title="Upload background photo" onclick="triggerSvcUpload('${slug}')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </button>
+          <div class="svc-card-content">
+            <span class="svc-cat">${catLabel}</span>
+            <h3 class="svc-title">${s.title}</h3>
+            <p class="svc-desc">${s.desc}</p>
+            <button class="svc-cta" onclick="preselectService('${s.title.replace(/'/g,"\\'")}');document.getElementById('quote').scrollIntoView({behavior:'smooth'})">
+              Get a Quote
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>`;
+    }).join('');
+    initObserver();
+    // Ensure hidden file input exists
+    if (!document.getElementById('svcFileInput')) {
+      const inp = document.createElement('input');
+      inp.type = 'file'; inp.accept = 'image/*'; inp.style.display = 'none';
+      inp.id = 'svcFileInput';
+      inp.addEventListener('change', function() {
+        const file = this.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+          localStorage.setItem('svc_bg_' + inp._slug, e.target.result);
+          const bgEl = document.getElementById('svc_bg_' + inp._slug);
+          if (bgEl) {
+            bgEl.style.backgroundImage = `url('${e.target.result}')`;
+            bgEl.classList.remove('no-img');
+          }
+          toast('Background photo saved.');
+        };
+        reader.readAsDataURL(file);
+      });
+      document.body.appendChild(inp);
+    }
+  }
+
+  function triggerSvcUpload(slug) {
+    const inp = document.getElementById('svcFileInput');
+    inp._slug = slug;
+    inp.value = '';
+    inp.click();
+  }
+
+  function filterSvc(cat, btn) {
+    document.querySelectorAll('.svc-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    renderServices(cat);
+  }
+
+  function preselectService(title) {
+    setTimeout(() => {
+      document.querySelectorAll('.chip').forEach(c => {
+        if (c.dataset.val === title) pickChip(c);
+      });
+    }, 400);
+  }
+
+  /* ----------------------------------------------------------------
+     QUICK QUOTE
+  ---------------------------------------------------------------- */
+  function updatePower(val, skipSlider) {
+    const kwh = Number(val);
+    document.getElementById('powerDisplay').textContent = kwh === 0 ? '—' : (kwh >= 200 ? '200+' : kwh);
+    document.getElementById('powerSub').textContent = kwh === 0
+      ? 'Slide to estimate your daily usage'
+      : `${kwh} kWh per day`;
+    if (!skipSlider) document.getElementById('powerSlider').value = kwh;
+  }
+
+  function pullFromEstimator() {
+    const total = units.reduce((s, u) => s + calcUnitKwh(u), 0);
+    if (total === 0) { toast('Add appliances in the Power Estimator first.'); return; }
+    const clamped = Math.min(Math.round(total / 5) * 5, 200);
+    document.getElementById('powerSlider').value = clamped;
+    document.getElementById('powerDisplay').textContent = total.toFixed(1);
+    document.getElementById('powerSub').textContent = `${total.toFixed(1)} kWh per day`;
+    toast(`Pulled ${total.toFixed(1)} kWh/day from ${units.length} unit(s)`);
+  }
+
+  function pickChip(el) {
+    if (activeChip) activeChip.classList.remove('sel');
+    el.classList.add('sel');
+    activeChip = el;
+  }
+
+  function submitQuote() {
+    const name  = document.getElementById('qName').value.trim();
+    const phone = document.getElementById('qPhone').value.trim();
+    if (!name || !phone) { toast('Please enter your name and phone number.'); return; }
+
+    const kwhText = document.getElementById('powerDisplay').textContent;
+
+    const sub = {
+      name,
+      phone,
+      email:   document.getElementById('qEmail').value.trim(),
+      service: activeChip ? activeChip.dataset.val : 'Not specified',
+      power:   kwhText + ' kWh/day',
+      desc:    document.getElementById('qDesc').value.trim(),
+      date:    new Date().toLocaleString('en-ZA')
+    };
+
+    try {
+      const q = JSON.parse(localStorage.getItem('dis_quotes') || '[]');
+      q.unshift(sub);
+      localStorage.setItem('dis_quotes', JSON.stringify(q));
+    } catch(e) {}
+
+    document.getElementById('quoteForm').classList.add('hidden');
+    document.getElementById('quoteSuccess').classList.remove('hidden');
+    toast('Quote request submitted.');
+  }
+
+  function resetQuote() {
+    document.getElementById('quoteForm').classList.remove('hidden');
+    document.getElementById('quoteSuccess').classList.add('hidden');
+    ['qName','qPhone','qEmail','qDesc'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('powerSlider').value = 0;
+    updatePower(0);
+    if (activeChip) { activeChip.classList.remove('sel'); activeChip = null; }
+  }
+
+  /* ----------------------------------------------------------------
+     POWER ESTIMATOR
+  ---------------------------------------------------------------- */
+  function addUnit() {
+    const inp  = document.getElementById('newUnitName');
+    const name = inp.value.trim();
+    if (!name) { toast('Enter a unit name first.'); return; }
+    const unit = { id: Date.now().toString(), name, appliances: APPLIANCES.map(a => ({ ...a, qty:0, hrs:0 })) };
+    units.push(unit);
+    saveUnits();
+    inp.value = '';
+    renderUnitList();
+    selectUnit(unit.id);
+  }
+
+  function deleteUnit(id, e) {
+    e.stopPropagation();
+    units = units.filter(u => u.id !== id);
+    if (activeUnitId === id) {
+      activeUnitId = null;
+      document.getElementById('noUnit').classList.remove('hidden');
+      document.getElementById('appEditor').classList.add('hidden');
+    }
+    saveUnits();
+    renderUnitList();
+    updateTotals();
+  }
+
+  function renderUnitList() {
+    const el = document.getElementById('unitList');
+    if (!units.length) {
+      el.innerHTML = '<li style="font-size:.8rem;color:var(--fg-3);padding:12px 0">No units yet — add your first building below.</li>';
+      document.getElementById('totalBox').classList.add('hidden');
+      return;
+    }
+    el.innerHTML = units.map(u => `
+      <li class="unit-item ${u.id === activeUnitId ? 'active' : ''}" onclick="selectUnit('${u.id}')">
+        <div>
+          <div class="unit-name">${u.name}</div>
+          <div class="unit-kwh">${calcUnitKwh(u).toFixed(2)} kWh/day</div>
+        </div>
+        <button class="unit-del" onclick="deleteUnit('${u.id}',event)">✕</button>
+      </li>
+    `).join('');
+    document.getElementById('totalBox').classList.remove('hidden');
+    updateTotals();
+  }
+
+  function selectUnit(id) {
+    activeUnitId = id;
+    const unit = units.find(u => u.id === id);
+    if (!unit) return;
+    renderUnitList();
+    document.getElementById('noUnit').classList.add('hidden');
+    document.getElementById('appEditor').classList.remove('hidden');
+    document.getElementById('appEditorTitle').textContent = unit.name;
+    renderAppliances(unit);
+  }
+
+  function renderAppliances(unit) {
+    document.getElementById('appList').innerHTML = unit.appliances.map((a, i) => `
+      <div class="appl-row">
+        <div class="appl-name">${a.name} <span style="font-size:.65rem;color:var(--fg-3)">${a.watts}W</span></div>
+        <input class="appl-qty" type="number" min="0" max="99" value="${a.qty}"
+          oninput="updAppl('${unit.id}',${i},'qty',this.value)">
+        <input class="appl-hrs" type="number" min="0" max="24" step="0.5" value="${a.hrs}"
+          oninput="updAppl('${unit.id}',${i},'hrs',this.value)">
+      </div>
+    `).join('');
+    renderUnitResults(unit);
+  }
+
+  function updAppl(uid, idx, field, val) {
+    const unit = units.find(u => u.id === uid);
+    if (!unit) return;
+    unit.appliances[idx][field] = parseFloat(val) || 0;
+    saveUnits();
+    renderUnitResults(unit);
+    renderUnitList();
+  }
+
+  function calcUnitKwh(unit) {
+    return unit.appliances.reduce((s, a) => s + (a.watts * a.qty * a.hrs) / 1000, 0);
+  }
+
+  function renderUnitResults(unit) {
+    const daily   = calcUnitKwh(unit);
+    const monthly = daily * 30;
+    const kwp     = daily / 4.5;
+
+    let tip = '';
+    if (daily === 0)    tip = 'Enter quantities and hours per day to see your estimate.';
+    else if (daily < 5) tip = `Small system: ~${kwp.toFixed(1)} kWp — suitable for a gridfeeding or basic island setup.`;
+    else if (daily < 20) tip = `Medium system: ~${kwp.toFixed(1)} kWp with battery storage recommended.`;
+    else                 tip = `Large system: ~${kwp.toFixed(1)} kWp with battery bank. A hybrid island system is recommended.`;
+
+    document.getElementById('unitResBox').innerHTML = `
+      <div class="res-box">
+        <div class="res-row"><span class="res-lbl">Daily Usage</span>      <span class="res-val">${daily.toFixed(2)} kWh</span></div>
+        <div class="res-row"><span class="res-lbl">Monthly Usage</span>    <span class="res-val">${monthly.toFixed(0)} kWh</span></div>
+        <div class="res-row"><span class="res-lbl">Solar Array Estimate</span><span class="res-val">${kwp.toFixed(1)} kWp</span></div>
+        <div class="res-tip">${tip}</div>
+      </div>
+    `;
+  }
+
+  function updateTotals() {
+    const total   = units.reduce((s, u) => s + calcUnitKwh(u), 0);
+    const monthly = total * 30;
+    const kwp     = total / 4.5;
+    document.getElementById('t-daily').textContent   = total.toFixed(2)   + ' kWh/day';
+    document.getElementById('t-monthly').textContent = monthly.toFixed(0) + ' kWh/month';
+    document.getElementById('t-kwp').textContent     = kwp.toFixed(1)     + ' kWp';
+  }
+
+  function scrollToQuote() {
+    document.getElementById('quote').scrollIntoView({ behavior:'smooth' });
+    setTimeout(() => toast('Tip: click "Pull from Power Estimator" in the quote form.'), 700);
+  }
+
+  /* ----------------------------------------------------------------
+     ADMIN
+  ---------------------------------------------------------------- */
+  const ADMIN_PW = 'dis2024'; // ← Change before go-live
+
+  function openAdmin() {
+    document.getElementById('adminOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    // Reset to login state each time
+    document.getElementById('adminLogin').classList.remove('hidden');
+    document.getElementById('adminContent').classList.add('hidden');
+    document.getElementById('adminPass').value = '';
+    setTimeout(() => document.getElementById('adminPass').focus(), 400);
+  }
+
+  function closeAdmin() {
+    document.getElementById('adminOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function adminLogin() {
+    if (document.getElementById('adminPass').value === ADMIN_PW) {
+      document.getElementById('adminLogin').classList.add('hidden');
+      document.getElementById('adminContent').classList.remove('hidden');
+      populateAdmin();
+    } else {
+      toast('Incorrect password.');
+      document.getElementById('adminPass').value = '';
+      document.getElementById('adminPass').focus();
+    }
+  }
+
+  function populateAdmin() {
+    const map = { 'e-pumps':'d-pumps','e-panels':'d-panels','e-systems':'d-systems','e-rewinds':'d-rewinds' };
+    Object.entries(map).forEach(([eid, did]) => {
+      document.getElementById(eid).value = document.getElementById(did).dataset.target || '';
+    });
+    try {
+      const quotes = JSON.parse(localStorage.getItem('dis_quotes') || '[]');
+      const el = document.getElementById('quoteSubs');
+      if (!quotes.length) { el.innerHTML = '<div class="no-subs">No quote requests yet.</div>'; return; }
+      document.getElementById('clearBtn').classList.remove('hidden');
+      el.innerHTML = quotes.map(q => `
+        <div class="sub-card">
+          <div class="sub-head"><span class="sub-name">${q.name}</span><span class="sub-date">${q.date}</span></div>
+          <div class="sub-body">
+            Tel. ${q.phone}${q.email ? ' · ' + q.email : ''}<br>
+            ${q.service}${q.desc ? '<br>' + q.desc : ''}
+          </div>
+          <div class="sub-power">${q.power || 'Power not specified'}</div>
+        </div>
+      `).join('');
+    } catch(e) {}
+  }
+
+  function saveStats() {
+    const stats = {
+      pumps:   parseInt(document.getElementById('e-pumps').value)   || 247,
+      panels:  parseInt(document.getElementById('e-panels').value)  || 1840,
+      systems: parseInt(document.getElementById('e-systems').value) || 156,
+      rewinds: parseInt(document.getElementById('e-rewinds').value) || 312
+    };
+    try { localStorage.setItem('dis_stats', JSON.stringify(stats)); } catch(e) {}
+    ['pumps','panels','systems','rewinds'].forEach(k => {
+      const el = document.getElementById('d-' + k);
+      if (el) { el.textContent = stats[k].toLocaleString(); el.dataset.target = stats[k]; }
+    });
+    toast('Stats saved.');
+  }
+
+  function clearQuotes() {
+    if (!confirm('Clear all quote submissions?')) return;
+    localStorage.removeItem('dis_quotes');
+    document.getElementById('quoteSubs').innerHTML = '<div class="no-subs">No quote requests yet.</div>';
+    document.getElementById('clearBtn').classList.add('hidden');
+    toast('Submissions cleared.');
+  }
+
+  /* ----------------------------------------------------------------
+     COUNTERS
+  ---------------------------------------------------------------- */
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target) || 0;
+    const dur = 2000, start = performance.now();
+    (function step(now) {
+      const p = Math.min((now - start) / dur, 1);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(e * target).toLocaleString();
+      if (p < 1) requestAnimationFrame(step);
+    })(start);
+  }
+
+  /* ----------------------------------------------------------------
+     INTERSECTION OBSERVER
+  ---------------------------------------------------------------- */
+  function initObserver() {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        if (e.target.classList.contains('fade-up'))  e.target.classList.add('vis');
+        if (e.target.classList.contains('counter'))  animateCounter(e.target);
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up:not(.vis), .counter').forEach(el => io.observe(el));
+  }
+
+  /* ----------------------------------------------------------------
+     ELECTRICAL SLIDER ANIMATION
+  ---------------------------------------------------------------- */
+  let zapAnimId = null;
+  let isZapping = false;
+  let zapThumbX = 0;
+
+  function startZap(slider) {
+    isZapping = true;
+    slider.classList.add('zapping');
+    document.getElementById('zapCanvas').classList.add('active');
+    zapLoop(slider);
+  }
+
+  function stopZap() {
+    isZapping = false;
+    const slider = document.getElementById('powerSlider');
+    if (slider) slider.classList.remove('zapping');
+    const canvas = document.getElementById('zapCanvas');
+    if (canvas) canvas.classList.remove('active');
+    if (zapAnimId) { cancelAnimationFrame(zapAnimId); zapAnimId = null; }
+    // fade out
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  function zapArc(slider) {
+    // Update thumb x position
+    const rect = slider.getBoundingClientRect();
+    const pct  = slider.value / slider.max;
+    zapThumbX  = rect.left - slider.getBoundingClientRect().left +
+                 pct * (slider.getBoundingClientRect().width - 20) + 10;
+    // Use relative position within slider
+    zapThumbX = pct * (slider.offsetWidth - 20) + 10;
+  }
+
+  function zapLoop(slider) {
+    if (!isZapping) return;
+    const canvas = document.getElementById('zapCanvas');
+    if (!canvas) return;
+    canvas.width = slider.offsetWidth;
+    const ctx    = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const pct = slider.value / slider.max;
+    const tx  = pct * (canvas.width - 20) + 10; // thumb centre x
+    const cy  = canvas.height / 2;
+
+    // Draw 2-4 small lightning bolts emanating from thumb
+    const numBolts = 2 + Math.floor(Math.random() * 2);
+    for (let b = 0; b < numBolts; b++) {
+      const angle  = (Math.random() - 0.5) * Math.PI * 0.8; // spread ±72°
+      const len    = 8 + Math.random() * 16;
+      const segs   = 3 + Math.floor(Math.random() * 3);
+      const pts    = [[tx, cy]];
+
+      for (let i = 1; i <= segs; i++) {
+        const frac  = i / segs;
+        const jitter = (Math.random() - 0.5) * 6;
+        pts.push([
+          tx + Math.cos(angle) * len * frac + jitter,
+          cy + Math.sin(angle) * len * frac + (Math.random() - 0.5) * 6
+        ]);
+      }
+
+      // Glow pass
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.strokeStyle = 'rgba(255,220,0,0.25)';
+      ctx.lineWidth   = 4;
+      ctx.lineCap     = 'round';
+      ctx.stroke();
+
+      // Core bolt
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.strokeStyle = '#FFD600';
+      ctx.lineWidth   = 1.2;
+      ctx.stroke();
+    }
+
+    // Halo around thumb
+    const haloR = 6 + Math.random() * 4;
+    const grd   = ctx.createRadialGradient(tx, cy, 0, tx, cy, haloR * 2);
+    grd.addColorStop(0,   'rgba(255,220,0,0.35)');
+    grd.addColorStop(0.5, 'rgba(255,180,0,0.12)');
+    grd.addColorStop(1,   'rgba(255,180,0,0)');
+    ctx.beginPath();
+    ctx.arc(tx, cy, haloR * 2, 0, Math.PI * 2);
+    ctx.fillStyle = grd;
+    ctx.fill();
+
+    zapAnimId = requestAnimationFrame(() => zapLoop(slider));
+  }
+
+  /* ----------------------------------------------------------------
+     TOAST
+  ---------------------------------------------------------------- */
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 3200);
+  }
+</script>
+</body>
+</html>
